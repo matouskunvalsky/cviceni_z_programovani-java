@@ -11,4 +11,9 @@ public class CurrentAccount extends BankAccount {
     public CurrentAccount(Owner owner, double balance) {
         super(owner, balance);
     }
+
+    public CurrentAccount (Owner owner, double balance, AccountCurrency currency)
+    {
+        super (owner, balance, currency);
+    }
 }

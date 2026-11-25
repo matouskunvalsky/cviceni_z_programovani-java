@@ -12,4 +12,9 @@ public class BusinessAccount extends BankAccount {
         super(owner, balance);
     }
 
+    public BusinessAccount (Owner owner, double balance, AccountCurrency currency)
+    {
+        super (owner, balance, currency);
+    }
+
 }

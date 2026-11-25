@@ -1,0 +1,18 @@
+package accounts;
+
+public enum AccountCurrency {
+    CZK(1.0),
+    EUR(25.0),
+    USD(23.0);
+
+    private final double czkPerUnit;
+
+    AccountCurrency(double czkPerUnit){
+        this.czkPerUnit = czkPerUnit;
+
+    }
+
+    public double convert (double amount, AccountCurrency target){
+        return amount * czkPerUnit / target.czkPerUnit;
+    }
+}

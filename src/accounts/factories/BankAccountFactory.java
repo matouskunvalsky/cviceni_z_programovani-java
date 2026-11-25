@@ -1,5 +1,6 @@
 package accounts.factories;
 
+import accounts.AccountCurrency;
 import accounts.BankAccount;
 import accounts.BusinessAccount;
 import accounts.CurrentAccount;
@@ -18,30 +19,33 @@ public class BankAccountFactory {
         this.numberGenerator = numberGenerator;
     }
 
-    public BankAccount createCurrentAccount(Owner owner, double balance) {
-        CurrentAccount account = new CurrentAccount(owner, balance);
+    public BankAccount createCurrentAccount(
+            Owner owner, double balance, AccountCurrency currency) {
+        CurrentAccount account = new CurrentAccount(owner, balance, currency);
         account.setUuid(UUID.randomUUID().toString());
         account.setAccountNumber(numberGenerator.generate());
         return account;
     }
 
-    public BankAccount createStudentAccount(Owner owner, double balance, String school) {
-        StudentAccount account = new StudentAccount(owner, school);
-        account.setNewBalance(balance);
+    public BankAccount createStudentAccount(
+            Owner owner, double balance, String school, AccountCurrency currency) {
+        StudentAccount account = new StudentAccount(owner, balance, school, currency);
         account.setUuid(UUID.randomUUID().toString());
         account.setAccountNumber(numberGenerator.generate());
         return account;
     }
 
-    public BankAccount createSavingAccount(Owner owner, double balance) {
-        SavingAccount account = new SavingAccount(owner, balance);
+    public BankAccount createSavingAccount(
+            Owner owner, double balance, AccountCurrency currency) {
+        SavingAccount account = new SavingAccount(owner, balance, currency);
         account.setUuid(UUID.randomUUID().toString());
         account.setAccountNumber(numberGenerator.generate());
         return account;
     }
 
-    public BankAccount createBusinessAccount(Owner owner, double balance) {
-        BusinessAccount account = new BusinessAccount(owner, balance);
+    public BankAccount createBusinessAccount(
+            Owner owner, double balance, AccountCurrency currency) {
+        BusinessAccount account = new BusinessAccount(owner, balance, currency);
         account.setUuid(UUID.randomUUID().toString());
         account.setAccountNumber(numberGenerator.generate());
         return account;

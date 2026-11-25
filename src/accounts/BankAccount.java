@@ -7,7 +7,7 @@ import transfers.Withdraw;
 
 import java.util.UUID;
 
-// kod banky  2010
+
 
 public abstract class BankAccount implements Withdraw {
 
@@ -19,17 +19,35 @@ public abstract class BankAccount implements Withdraw {
 
     protected double balance;
 
+    private String school;
+
+    private AccountCurrency currency;
+
+    public AccountCurrency getCurrency()
+    {
+        return currency;
+    }
+
+
+
+    public BankAccount (Owner owner, double balance, AccountCurrency currency)
+    {
+        this.owner = owner;
+        this. balance = balance;
+        this.currency = currency;
+
+    }
+
 
 
 
     public BankAccount(Owner owner) {
-        this.owner = owner;
-        this.balance = 0;
+
+        this (owner, 0, AccountCurrency.CZK);
     }
 
     public BankAccount(Owner owner, double balance) {
-        this.owner = owner;
-        this.balance = balance;
+        this (owner, balance, AccountCurrency.CZK);
     }
 
     @Override

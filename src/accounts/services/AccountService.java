@@ -1,12 +1,14 @@
 package accounts.services;
 
+import accounts.AccountCurrency;
 import accounts.BankAccount;
+import accounts.factories.BankAccountFactory;
 import people.Owner;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class AccountService {
+public class AccountService implements IAccountService {
 
     private final List<BankAccount> accounts = new ArrayList<>();
     private final BankAccountFactory accountFactory;
@@ -16,29 +18,37 @@ public class AccountService {
     }
 
     @Override
-    public BankAccount createCurrentAccount(Owner owner, double balance) {
-        BankAccount bankAccount = accountFactory.createCurrentAccount(owner, balance);
+    public BankAccount createCurrentAccount(
+            Owner owner, double balance, AccountCurrency currency) {
+        BankAccount bankAccount =
+                accountFactory.createCurrentAccount(owner, balance, currency);
         accounts.add(bankAccount);
         return bankAccount;
     }
 
     @Override
-    public BankAccount createStudentAccount(Owner owner, double balance, String school) {
-        BankAccount bankAccount = accountFactory.createStudentAccount(owner, balance, school);
+    public BankAccount createStudentAccount(
+            Owner owner, double balance, String school, AccountCurrency currency) {
+        BankAccount bankAccount =
+                accountFactory.createStudentAccount(owner, balance, school, currency);
         accounts.add(bankAccount);
         return bankAccount;
     }
 
     @Override
-    public BankAccount createSavingAccount(Owner owner, double balance) {
-        BankAccount bankAccount = accountFactory.createSavingAccount(owner, balance);
+    public BankAccount createSavingAccount(
+            Owner owner, double balance, AccountCurrency currency) {
+        BankAccount bankAccount =
+                accountFactory.createSavingAccount(owner, balance, currency);
         accounts.add(bankAccount);
         return bankAccount;
     }
 
     @Override
-    public BankAccount createBusinessAccount(Owner owner, double balance) {
-        BankAccount bankAccount = accountFactory.createBusinessAccount(owner, balance);
+    public BankAccount createBusinessAccount(
+            Owner owner, double balance, AccountCurrency currency) {
+        BankAccount bankAccount =
+                accountFactory.createBusinessAccount(owner, balance, currency);
         accounts.add(bankAccount);
         return bankAccount;
     }

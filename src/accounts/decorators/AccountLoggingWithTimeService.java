@@ -7,6 +7,8 @@ import people.Owner;
 import java.time.LocalTime;
 import java.util.List;
 
+import accounts.AccountCurrency;
+
 public class AccountLoggingWithTimeService implements IAccountService {
 
     IAccountService service;
@@ -16,36 +18,36 @@ public class AccountLoggingWithTimeService implements IAccountService {
     }
 
     @Override
-    public BankAccount createCurrentAccount(Owner owner, double balance) {
+    public BankAccount createCurrentAccount(Owner owner, double balance, AccountCurrency currency) {
         this.logStart();
-        BankAccount account = this.service.createCurrentAccount(owner, balance);
+        BankAccount account = this.service.createCurrentAccount(owner, balance, currency);
         this.logEnd();
 
         return account;
     }
 
     @Override
-    public BankAccount createStudentAccount(Owner owner, double balance, String school) {
+    public BankAccount createStudentAccount(Owner owner, double balance, String school, AccountCurrency currency) {
         this.logStart();
-        BankAccount account = this.service.createStudentAccount(owner, balance, school);
+        BankAccount account = this.service.createStudentAccount(owner, balance, school, currency);
         this.logEnd();
 
         return account;
     }
 
     @Override
-    public BankAccount createSavingAccount(Owner owner, double balance) {
+    public BankAccount createSavingAccount(Owner owner, double balance, AccountCurrency currency) {
         this.logStart();
-        BankAccount account = this.service.createSavingAccount(owner, balance);
+        BankAccount account = this.service.createSavingAccount(owner, balance, currency);
         this.logEnd();
 
         return account;
     }
 
     @Override
-    public BankAccount createBusinessAccount(Owner owner, double balance) {
+    public BankAccount createBusinessAccount(Owner owner, double balance, AccountCurrency currency) {
         this.logStart();
-        BankAccount account = this.service.createBusinessAccount(owner, balance);
+        BankAccount account = this.service.createBusinessAccount(owner, balance, currency);
         this.logEnd();
 
         return account;
