@@ -44,6 +44,7 @@ public class App {
             }
 
             printAccountBalance(account, AccountCurrency.EUR);
+            printAccountBalance_2(account, AccountCurrency.KPW);
 
             if (account instanceof StudentAccount) {
                 StudentAccount studentAccount = (StudentAccount) account;
@@ -86,5 +87,10 @@ public class App {
 
         System.out.printf("Přepočet: %.2f %s%n%n",
                 converted, displayCurrency);
+    }
+
+    private static void printAccountBalance_2(BankAccount account, AccountCurrency displayCurrency)
+    {
+
     }
 }

@@ -28,7 +28,7 @@ public class Main {
         transferService.withdraw(bankAccount, 500);
         transferService.addToBalance(bankAccount, 300);
 
-        AccountCurrency displayCurrency = AccountCurrency.EUR;
+        AccountCurrency displayCurrency = AccountCurrency.KPW;
 
         printAccountBalance(bankAccount, displayCurrency);
         printAccountBalance(studentAccount, displayCurrency);
