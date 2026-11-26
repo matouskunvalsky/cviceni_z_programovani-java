@@ -3,7 +3,8 @@ package accounts;
 public enum AccountCurrency {
     CZK(1.0),
     EUR(25.0),
-    USD(23.0);
+    USD(23.0),
+    KPW(0.02);          // severokorejsky won
 
     private final double czkPerUnit;
 
