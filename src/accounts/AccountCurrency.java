@@ -12,7 +12,7 @@ public enum AccountCurrency {
         this.czkPerUnit = czkPerUnit;
 
     }
-
+// toto dej do service
     public double convert (double amount, AccountCurrency target){
         return amount * czkPerUnit / target.czkPerUnit;
     }

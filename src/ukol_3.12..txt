@@ -1,0 +1,7 @@
+smazat conteiner a nahradit ho instancemi s tridou guice (@injection atd.)
+@Singleton ty objekty (service, factory) vytvori jenom jednou
+
+service chceme vytvořit jenom jednou protože ma arraylist, kdyby se po každý vytvoril novy, ucty by byli rozesetý po několika listech
+
+u interface Notifier nemůžeme vytvořit jen tak objekt (je to rozhraní) 
+musíme v BankModule v configu napsat jaky notifier chceme (například EmailNotifier)

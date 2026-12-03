@@ -3,6 +3,7 @@ import accounts.BankAccount;
 import accounts.InterestPoint;
 import accounts.StudentAccount;
 import accounts.serialization.BankAccountSerealization;
+import com.google.inject.Inject;
 import creditCards.CreditCard;
 import di.Container;
 import di.ContainerFactory;
@@ -10,13 +11,14 @@ import people.Owner;
 
 public class App {
 
-    public static void main(String[] args) {
-        Container container = new ContainerFactory().createContainer();
-        new App().run(container);
-    }
+   @Inject
+   private OwnerService ownerService
 
-    public void run(Container container) {
-        Owner owner = container.ownerService.createOwner("Tomas", "Pesek");
+    public void run() {
+        Container container = new Container();
+        Owner owner = container.ownerService.createOwner("Matous", "Kunvalsky");
+
+
 
         System.out.println("ORIGINAL");
         BankAccount bankAccount = container.accountService.createCurrentAccount(
@@ -91,6 +93,14 @@ public class App {
 
     private static void printAccountBalance_2(BankAccount account, AccountCurrency displayCurrency)
     {
+        System.out.println("Číslo účtu: " + account.getAccountNumber());
+        System.out.printf("Zůstatek: %.2f %s%n",
+                account.getBalance(), account.getCurrency());
 
+        double converted = account.getCurrency()
+                .convert(account.getBalance(), displayCurrency);
+
+        System.out.printf("Přepočet: %.2f %s%n%n",
+                converted, displayCurrency);
     }
 }
