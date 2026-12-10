@@ -11,13 +11,21 @@ import people.Owner;
 
 import java.util.UUID;
 
+import com.google.inject.Inject;
+
 public class BankAccountFactory {
 
     private final AccountNumberGenerator numberGenerator;
 
-    public BankAccountFactory(AccountNumberGenerator numberGenerator) {
+    @Inject
+    public BankAccountFactory (AccountNumberGenerator numberGenerator)
+    {
         this.numberGenerator = numberGenerator;
     }
+
+   // public BankAccountFactory(AccountNumberGenerator numberGenerator) {
+     //   this.numberGenerator = numberGenerator;
+  //  }
 
     public BankAccount createCurrentAccount(
             Owner owner, double balance, AccountCurrency currency) {
@@ -50,4 +58,6 @@ public class BankAccountFactory {
         account.setAccountNumber(numberGenerator.generate());
         return account;
     }
+
+
 }

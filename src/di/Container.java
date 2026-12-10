@@ -1,4 +1,4 @@
-
+/*
 package di;
 
 import accounts.decorators.AccountLoggingService;
@@ -66,4 +66,4 @@ public class Container {
         this.bankAccountXmlSerializationService =
                 new BankAccountXmlSerealizationService(serializeFactory);
     }
-}
+}*/

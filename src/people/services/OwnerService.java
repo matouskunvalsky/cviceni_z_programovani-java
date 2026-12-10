@@ -6,11 +6,15 @@ import people.factories.OwnerFactory;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.google.inject.Inject;
+
 public class OwnerService {
 
     private final OwnerFactory ownerFactory;
     private final List<Owner> owners = new ArrayList<>();
 
+
+    @Inject
     public OwnerService(OwnerFactory ownerFactory) {
         this.ownerFactory = ownerFactory;
     }

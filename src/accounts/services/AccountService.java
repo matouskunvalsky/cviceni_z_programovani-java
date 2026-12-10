@@ -8,11 +8,18 @@ import people.Owner;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.google.inject.Singleton;
+
+import com.google.inject.Inject;
+
+@Singleton
 public class AccountService implements IAccountService {
 
     private final List<BankAccount> accounts = new ArrayList<>();
     private final BankAccountFactory accountFactory;
 
+
+    @Inject
     public AccountService(BankAccountFactory accountFactory) {
         this.accountFactory = accountFactory;
     }

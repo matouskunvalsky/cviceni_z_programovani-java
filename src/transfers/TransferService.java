@@ -41,16 +41,18 @@ public class TransferService {
         loggerService.logTransaction(t);
     }
 
+
     public void addToBalance(Withdraw withdrawObject, double amount) {
-        double newBalance = this.calculateNewBalance(withdrawObject, amount);
+        double newBalance = withdrawObject.getBalance() + amount;
 
         withdrawObject.setNewBalance(newBalance);
 
-        Transaction t = transactionFactory.createTransaction("DEPOSIT", amount);
-        loggerService.logTransaction(t);
+        Transaction transaction =
+                transactionFactory.createTransaction("DEPOSIT", amount);
+        loggerService.logTransaction(transaction);
     }
 
-    private double calculateNewBalance(Withdraw withdrawObject, double amount) {
+        private double calculateNewBalance(Withdraw withdrawObject, double amount) {
         double newBalance = withdrawObject.getBalance() - amount;
 
         if (withdrawObject instanceof BusinessAccount) {
